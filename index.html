@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заповедники Казахстана</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+        }
+        
+        .tg-channel {
+            background: #0088cc;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .tg-channel:hover {
+            background: #006699;
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .page {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            border-left: 5px solid #3498db;
+            padding-left: 1rem;
+            margin: 1.5rem 0;
+            font-size: 1.5rem;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card-title {
+            color: #2c3e50;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .nav-btn:hover {
+            background: #3498db;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn.active {
+            background: #3498db;
+            color: white;
+        }
+        
+        .footer {
+            background: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+            border-radius: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .nav-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌿 Заповедники Казахстана</h1>
+        <a href="https://t.me/entstart" class="tg-channel" target="_blank">📢 @entstart</a>
+    </div>
+
+    <div class="container">
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showPage('page1')">📍 Расположение</button>
+            <button class="nav-btn" onclick="showPage('page2')">🏞️ Нац. парки</button>
+            <button class="nav-btn" onclick="showPage('page3')">🛡️ Резерваты</button>
+            <button class="nav-btn" onclick="showPage('page4')">📜 История</button>
+        </div>
+
+        <!-- Страница 1: Расположение заповедников -->
+        <div id="page1" class="page active">
+            <h2 class="section-title">📍 Заповедники по расположению</h2>
+            
+            <div class="card">
+                <div class="card-title">🏔️ В ГОРАХ:</div>
+                <div>Каратау, Аксу-Жабаглинский, Каратауский, Алматинский, Маркакольский, Западно-Алтайский</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🌾 В СТЕПИ:</div>
+                <div>Наурузумский, Коргалджинский</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🏜️ В ПУСТЫНЕ:</div>
+                <div>Устирт, Барсакелмес, Алакольский</div>
+            </div>
+        </div>
+
+        <!-- Страница 2: Национальные парки -->
+        <div id="page2" class="page">
+            <h2 class="section-title">🏞️ Национальные парки</h2>
+            
+            <div class="card">
+                <div class="card-title">🧭 НА ЮГЕ:</div>
+                <div>Иле-Алатауский, Алтын-Емельский, Сайрам-Огемский, Шарынский, Жонгар-Алатауский, Кольсайские озера</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🧭 НА СЕВЕРЕ:</div>
+                <div>Кокшетау, Боровое, Баянаульский нац.парк</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🧭 НА ВОСТОКЕ:</div>
+                <div>Катонкарагайский</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🧭 В ЦЕНТРЕ:</div>
+                <div>Каркаралинский</div>
+            </div>
+        </div>
+
+        <!-- Страница 3: Природные резерваты -->
+        <div id="page3" class="page">
+            <h2 class="section-title">🛡️ Природные резерваты</h2>
+            
+            <div class="card">
+                <div class="card-title">🌲 Спасение ленточных боров:</div>
+                <div>"Семей орманы", "Ертис орманы"</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🦌 Охрана сайгаков:</div>
+                <div>"Алтын дала", "Ыргыз-торгайский", "Бокейорда"</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">🦢 Охрана водоплавающих птиц:</div>
+                <div>"АК жайык", "Иле-Балхаш"</div>
+            </div>
+        </div>
+
+        <!-- Страница 4: История заповедников -->
+        <div id="page4" class="page">
+            <h2 class="section-title">📜 История заповедников</h2>
+            
+            <div class="card">
+                <div class="card-title">1) Аксу-Жабаглинский заповедник</div>
+                <div>открыт в 1926 году, самый первый заповедник на территории РК. Расположен на склонах Таласского Алатау, в западном Тянь-Шане.</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">2) Наурызымский заповедник</div>
+                <div>открыт в 1931 году. Расположен в Костанайской области.</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">3) Барсакелмеский заповедник</div>
+                <div>открыт 1939 году. Расположен близ озера Арал.</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">4) Алматинский заповедник</div>
+                <div>открыт в 1931 (либо 1964 год) году. Расположен на склонах Илийского Алатау. Расположен в Алматинской области.</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">5) Коргалжинский заповедник</div>
+                <div>открыт 1968 году. Расположен в Акмолинской области.</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">6) Маркакольский заповедник</div>
+                <div>открыт в 1976 году. Расположен в ВКО, Озеро Маркаколь.</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">7) Устиртский заповедник</div>
+                <div>открыт в 1984 году. Расположен в Мангыстауской области.</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">8) Западно-Алтайский заповедник</div>
+                <div>открыт в 1992 году. Расположен в ВКО, в районе поселка Глубокое.</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">9) Алакольский заповедник</div>
+                <div>открыт в 1998 году. Расположен в Алматинской области.</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">10) Каратауский заповедник</div>
+                <div>открыт в 2004 году, самый последний заповедник. Расположен в горах Каратау</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🌍 Охрана природы - наша общая ответственность | 📢 Подписывайтесь: <strong>@entstart</strong></p>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Скрыть все страницы
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Показать выбранную страницу
+            document.getElementById(pageId).classList.add('active');
+            
+            // Обновить активную кнопку навигации
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+        }
+        
+        // Добавляем обработчики для кнопок навигации
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
